@@ -10,6 +10,9 @@ from urllib.parse import urlencode
 import requests
 from dotenv import load_dotenv
 
+# Look for .env in current working dir or in the backend directory
+_backend_dir = Path(__file__).resolve().parent
+load_dotenv(_backend_dir / ".env")
 load_dotenv()
 
 from fastapi import Cookie, FastAPI, HTTPException  # noqa: E402
