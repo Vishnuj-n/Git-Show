@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: git-show-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: FRONTEND_URL
+        value: https://git-show-nine.vercel.app
+      - key: GITHUB_CALLBACK_URL
+        value: https://git-show-nine.vercel.app/api/auth/github/callback
+      - key: LLM_PROVIDER
+        value: openrouter
+      - key: OPENROUTER_MODEL
+        value: qwen/qwen3.7-flash
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GITHUB_APP_ID
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: WITY_API_KEY
+        sync: false
+      - key: WITY_BASE_URL
+        value: https://wity.alphanimble.com/api
