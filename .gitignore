@@ -13,3 +13,5 @@ Thumbs.db
 !.vscode/extensions.json
 .idea
 .venv/
+repomix-output.xml
+.repomixignore
